@@ -900,6 +900,35 @@ img {
   background: rgba(0, 212, 255, 0.08);
 }
 
+.card-placeholder-autorunner {
+  background: linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%);
+}
+
+.card-placeholder-autorunner::before {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 76px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card-placeholder-autorunner::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.15);
+}
+
 /* Featured grid - first card spans full width on larger screens */
 .featured-grid {
   display: grid;

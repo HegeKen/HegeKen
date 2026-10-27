@@ -6,92 +6,8 @@
 // --- Project Data ---
 const projects = [
   {
-    id: 'hyperos',
-    num: '01',
-    name: 'HyperOS.fans',
-    nameZh: 'HyperOS 爱好者站',
-    tagline: '为小米 HyperOS（澎湃 OS）打造的非官方爱好者网站，追踪 ROM 更新与设备动态。',
-    description: '一个专注于 HyperOS 生态的信息聚合站点。采用三层架构设计：Nuxt 前端负责渲染和交互，Python 数据管道从小米 API 逆向采集数据，静态 JSON 数据层通过独立 CDN 分发。覆盖 180+ 款小米/Redmi/POCO 设备。',
-    features: [
-      'ROM 更新追踪，覆盖十余个区域的稳定版与开发版',
-      '逆向小米 OTA API 加密协议，实现自动化数据采集',
-      '三层架构：前端 + 数据管道 + 静态数据层完全解耦',
-      'Vuetify 4 构建的 Material Design 界面，暗色主题',
-      '完整的 i18n 支持（160+ 翻译键），无障碍设计'
-    ],
-    tech: ['Nuxt 4', 'Vue 3', 'Vuetify 4', 'TypeScript', 'Python', 'Selenium', 'Crypto'],
-    highlights: '小米 API 逆向与三层解耦架构',
-    url: 'https://hyperos.fans',
-    github: 'https://github.com/HegeKen/HyperOS.fans',
-    image: 'images/hyperos.png',
-    placeholder: 'card-placeholder-hyperos'
-  },
-  {
-    id: 'hyperdata',
-    num: '02',
-    name: 'HyperData',
-    nameZh: 'HyperOS 数据仓库',
-    tagline: 'HyperOS.fans 的核心数据层——180+ 设备的 ROM 版本数据与自动化采集管道。',
-    description: 'HyperOS.fans 网站的数据引擎。独立的 Git 仓库通过 Cloudflare Pages 托管，存储全部设备 JSON 数据和 Python 爬虫脚本。前端与数据完全解耦，数据更新后自动触发网站重新部署，无需改动任何前端代码。',
-    features: [
-      '180+ 设备独立 JSON 文件，涵盖 Xiaomi / Redmi / POCO 全线',
-      '20+ 区域版本追踪：中国大陆、国际版、欧洲、印度等',
-      'Python 爬虫管道：AES 加密通信、数据库集成、Selenium 自动化',
-      'Cloudflare Pages 自动部署，Webhook 触发即时更新',
-      '完整的 HyperOS 版本跨度：OS1.0 至 OS4.0，Android 13-17'
-    ],
-    tech: ['Python', 'AES Crypto', 'MySQL', 'Selenium', 'Cloudflare Pages', 'JSON'],
-    highlights: '独立数据仓库 + 自动化采集部署管道',
-    url: 'https://data.hyperos.fans',
-    github: 'https://github.com/HegeKen/HyperData',
-    image: 'images/hyperdata.png',
-    placeholder: 'card-placeholder-hyperdata'
-  },
-  {
-    id: 'nuxtmr',
-    num: '03',
-    name: 'NuxtMR',
-    nameZh: 'MIUI ROM 仓库',
-    tagline: '基于 Nuxt 4 构建的 MIUI 官方 ROM 下载聚合平台，覆盖数百款设备。',
-    description: '一个非官方的 MIUI/HyperOS ROM 下载聚合平台。整个网站的内容完全由 JSON 数据驱动——每个设备一个独立文件，通过动态路由按需加载。数据更新与代码部署完全解耦，只需更新数据子模块即可刷新全部内容。',
-    features: [
-      '设备 ROM 按代号浏览，覆盖稳定版、开发版等多个分支',
-      'Python 自动化爬虫从小米 OTA 服务器采集 ROM 数据',
-      '完善的无障碍设计：自定义 Vue 指令同步 ARIA 状态',
-      '移动端与桌面端差异化布局，响应式全适配',
-      'Git Submodule 数据分离架构，前后端数据独立管理'
-    ],
-    tech: ['Nuxt 4', 'Vue 3', 'TypeScript', 'MDUI', 'i18n', 'Python', 'Git Submodule'],
-    highlights: '数据驱动的静态内容架构',
-    url: 'https://roms.miuier.com',
-    github: 'https://github.com/HegeKen/NuxtMR',
-    image: 'images/nuxtmr.png',
-    placeholder: 'card-placeholder-nuxtmr'
-  },
-  {
-    id: 'mrdata',
-    num: '04',
-    name: 'MRData',
-    nameZh: 'MIUI ROM 数据仓库',
-    tagline: 'NuxtMR 的数据底座——200+ 设备 ROM 数据、爬虫脚本与 CDN 资源的集合。',
-    description: 'MIUI ROM 仓库网站的独立数据仓库。包含 200+ 款设备的完整 ROM 数据 JSON、Python 爬虫脚本集合以及前端静态资源。通过 data.miuier.com CDN 独立分发，支持 Cloudflare Pages 自动部署，实现了数据与前端代码的完全分离。',
-    features: [
-      '200+ 设备 JSON 数据文件，从小米1到最新旗舰全覆盖',
-      '20+ Python 爬虫脚本：OTA、Fastboot、Recovery 全类型采集',
-      'AES 加密与小米 OTA 服务器通信，逆向 API 协议',
-      'Cloudflare Pages 托管 + Webhook 自动部署',
-      '双语数据（中/英文），支持 MIUI 12 至 HyperOS 全版本'
-    ],
-    tech: ['Python', 'AES Crypto', 'Cloudflare Pages', 'JSON', 'REST API'],
-    highlights: '数据与前端完全分离的静态内容架构',
-    url: 'https://data.miuier.com',
-    github: 'https://github.com/HegeKen/MRData',
-    image: 'images/mrdata.png',
-    placeholder: 'card-placeholder-mrdata'
-  },
-  {
     id: 'hub',
-    num: '05',
+    num: '01',
     name: 'MiROMs HUB',
     nameZh: '小米 ROM 聚合中心',
     tagline: '小米 / Redmi / POCO 设备 ROM 数据平台，覆盖 MIUI 与 HyperOS 全量固件信息查询。',
@@ -112,7 +28,7 @@ const projects = [
   },
   {
     id: 'miroms',
-    num: '06',
+    num: '02',
     name: 'miroms',
     nameZh: '小米 ROM 数据仓库',
     tagline: 'MiROMs HUB 的数据引擎——326 台设备的全量 ROM 数据与自动化采集管道。',
@@ -130,6 +46,90 @@ const projects = [
     image: 'images/miroms.png',
     github: 'https://github.com/HegeKen/miroms',
     placeholder: 'card-placeholder-miroms'
+  },
+  {
+    id: 'hyperos',
+    num: '03',
+    name: 'HyperOS.fans',
+    nameZh: 'HyperOS 爱好者站',
+    tagline: '为小米 HyperOS（澎湃 OS）打造的非官方爱好者网站，追踪 ROM 更新与设备动态。',
+    description: '一个专注于 HyperOS 生态的信息聚合站点。采用三层架构设计：Nuxt 前端负责渲染和交互，Python 数据管道从小米 API 逆向采集数据，静态 JSON 数据层通过独立 CDN 分发。覆盖 180+ 款小米/Redmi/POCO 设备。',
+    features: [
+      'ROM 更新追踪，覆盖十余个区域的稳定版与开发版',
+      '逆向小米 OTA API 加密协议，实现自动化数据采集',
+      '三层架构：前端 + 数据管道 + 静态数据层完全解耦',
+      'Vuetify 4 构建的 Material Design 界面，暗色主题',
+      '完整的 i18n 支持（160+ 翻译键），无障碍设计'
+    ],
+    tech: ['Nuxt 4', 'Vue 3', 'Vuetify 4', 'TypeScript', 'Python', 'Selenium', 'Crypto'],
+    highlights: '小米 API 逆向与三层解耦架构',
+    url: 'https://hyperos.fans',
+    github: 'https://github.com/HegeKen/HyperOS.fans',
+    image: 'images/hyperos.png',
+    placeholder: 'card-placeholder-hyperos'
+  },
+  {
+    id: 'hyperdata',
+    num: '04',
+    name: 'HyperData',
+    nameZh: 'HyperOS 数据仓库',
+    tagline: 'HyperOS.fans 的核心数据层——180+ 设备的 ROM 版本数据与自动化采集管道。',
+    description: 'HyperOS.fans 网站的数据引擎。独立的 Git 仓库通过 Cloudflare Pages 托管，存储全部设备 JSON 数据和 Python 爬虫脚本。前端与数据完全解耦，数据更新后自动触发网站重新部署，无需改动任何前端代码。',
+    features: [
+      '180+ 设备独立 JSON 文件，涵盖 Xiaomi / Redmi / POCO 全线',
+      '20+ 区域版本追踪：中国大陆、国际版、欧洲、印度等',
+      'Python 爬虫管道：AES 加密通信、数据库集成、Selenium 自动化',
+      'Cloudflare Pages 自动部署，Webhook 触发即时更新',
+      '完整的 HyperOS 版本跨度：OS1.0 至 OS4.0，Android 13-17'
+    ],
+    tech: ['Python', 'AES Crypto', 'MySQL', 'Selenium', 'Cloudflare Pages', 'JSON'],
+    highlights: '独立数据仓库 + 自动化采集部署管道',
+    url: 'https://data.hyperos.fans',
+    github: 'https://github.com/HegeKen/HyperData',
+    image: 'images/hyperdata.png',
+    placeholder: 'card-placeholder-hyperdata'
+  },
+  {
+    id: 'nuxtmr',
+    num: '05',
+    name: 'NuxtMR',
+    nameZh: 'MIUI ROM 仓库',
+    tagline: '基于 Nuxt 4 构建的 MIUI 官方 ROM 下载聚合平台，覆盖数百款设备。',
+    description: '一个非官方的 MIUI/HyperOS ROM 下载聚合平台。整个网站的内容完全由 JSON 数据驱动——每个设备一个独立文件，通过动态路由按需加载。数据更新与代码部署完全解耦，只需更新数据子模块即可刷新全部内容。',
+    features: [
+      '设备 ROM 按代号浏览，覆盖稳定版、开发版等多个分支',
+      'Python 自动化爬虫从小米 OTA 服务器采集 ROM 数据',
+      '完善的无障碍设计：自定义 Vue 指令同步 ARIA 状态',
+      '移动端与桌面端差异化布局，响应式全适配',
+      'Git Submodule 数据分离架构，前后端数据独立管理'
+    ],
+    tech: ['Nuxt 4', 'Vue 3', 'TypeScript', 'MDUI', 'i18n', 'Python', 'Git Submodule'],
+    highlights: '数据驱动的静态内容架构',
+    url: 'https://roms.miuier.com',
+    github: 'https://github.com/HegeKen/NuxtMR',
+    image: 'images/nuxtmr.png',
+    placeholder: 'card-placeholder-nuxtmr'
+  },
+  {
+    id: 'mrdata',
+    num: '06',
+    name: 'MRData',
+    nameZh: 'MIUI ROM 数据仓库',
+    tagline: 'NuxtMR 的数据底座——200+ 设备 ROM 数据、爬虫脚本与 CDN 资源的集合。',
+    description: 'MIUI ROM 仓库网站的独立数据仓库。包含 200+ 款设备的完整 ROM 数据 JSON、Python 爬虫脚本集合以及前端静态资源。通过 data.miuier.com CDN 独立分发，支持 Cloudflare Pages 自动部署，实现了数据与前端代码的完全分离。',
+    features: [
+      '200+ 设备 JSON 数据文件，从小米1到最新旗舰全覆盖',
+      '20+ Python 爬虫脚本：OTA、Fastboot、Recovery 全类型采集',
+      'AES 加密与小米 OTA 服务器通信，逆向 API 协议',
+      'Cloudflare Pages 托管 + Webhook 自动部署',
+      '双语数据（中/英文），支持 MIUI 12 至 HyperOS 全版本'
+    ],
+    tech: ['Python', 'AES Crypto', 'Cloudflare Pages', 'JSON', 'REST API'],
+    highlights: '数据与前端完全分离的静态内容架构',
+    url: 'https://data.miuier.com',
+    github: 'https://github.com/HegeKen/MRData',
+    image: 'images/mrdata.png',
+    placeholder: 'card-placeholder-mrdata'
   },
   {
     id: 'novel',
@@ -191,6 +191,25 @@ const projects = [
     github: 'https://github.com/HegeKen/DocSniffer',
     image: 'images/DocSniffer.png',
     placeholder: 'card-placeholder-docsniffer'
+  },
+  {
+    id: 'autorunner',
+    num: '10',
+    name: 'AutoRunner',
+    nameZh: 'Android 自动化录制回放',
+    tagline: '基于 Kotlin Multiplatform + Compose Multiplatform 的原生 Android 自动化操作录制与回放应用，UI 全面采用 MIUIX。',
+    description: '一个面向 Android 的自动化操作录制与回放工具。通过无障碍服务承载透明捕获层识别点击、长按、滑动与多点触控，再以 dispatchGesture 逐条回放；脚本以 .arscript（JSON）格式保存，可可视化编辑、单次或无限循环执行，并支持两段脚本并行组合运行。悬浮控制面板、黑屏挂机、超级岛状态通知与可选 Root 注入，共同覆盖长时间挂机场景。',
+    features: [
+      '手势录制与回放：捕获层识别点击 / 长按 / 滑动 / 多点触控',
+      '可视化脚本编辑器：动作增删改排序、坐标百分比换算、实时校验',
+      '单次 / 重复 / 无限循环执行，组合运行支持两段脚本并行与首轮延迟',
+      '悬浮控制面板 + 黑屏挂机面板：媒体控制、通知卡片、弹窗守护',
+      '小米超级岛状态通知（可选 Root 解锁），并支持 Root 输入注入'
+    ],
+    tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'MIUIX', 'Kotlin', 'Android'],
+    highlights: '无障碍手势录制回放与小米超级岛状态集成',
+    github: 'https://github.com/HegeKen/AutoRunner',
+    placeholder: 'card-placeholder-autorunner'
   }
 ];
 
@@ -389,6 +408,18 @@ const PROJECT_I18N = {
       'Server mode: single file without GUI dependencies, embedded web UI, Windows 7 support'
     ],
     highlights: 'Single-file portability + server mode compatible with Windows 7'
+  },
+  autorunner: {
+    tagline: 'A native Android automation recording and playback app built on Kotlin Multiplatform + Compose Multiplatform, with a UI fully built on MIUIX.',
+    description: 'An automation recording and replay tool for Android. An accessibility service hosts a transparent capture layer that recognizes taps, long presses, swipes and multi-touch gestures, then replays them one by one via dispatchGesture. Scripts are stored as .arscript (JSON) files, can be edited visually, run once or in an endless loop, and two scripts can run in parallel as a combo. A floating control panel, blackout idle screen, Super Island status notification and optional Root injection cover long unattended sessions.',
+    features: [
+      'Gesture recording and playback: taps / long presses / swipes / multi-touch captured by an overlay',
+      'Visual script editor: add, remove, reorder actions, absolute-to-percentage coordinates, live validation',
+      'Run once, repeat or loop forever; combo mode runs two scripts in parallel with a first-round delay',
+      'Floating control panel + blackout idle screen: media controls, notification cards, dialog guard',
+      'Xiaomi Super Island status notification (optional Root unlock) plus optional Root input injection'
+    ],
+    highlights: 'Accessibility-based gesture recording/playback with Xiaomi Super Island integration'
   }
 };
 
@@ -593,7 +624,8 @@ function renderDetail(id) {
     miroms: 'linear-gradient(135deg, #0d1117 0%, #0d1a2e 50%, #0d1117 100%)',
     novel: 'linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%)',
     quarantine: 'linear-gradient(135deg, #0d1117 0%, #0d1f2d 50%, #0d1117 100%)',
-    docsniffer: 'linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #0d1117 100%)'
+    docsniffer: 'linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #0d1117 100%)',
+    autorunner: 'linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%)'
   };
 
   app.innerHTML = `
