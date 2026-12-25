@@ -11,7 +11,7 @@
 
 ## 项目概览
 
-围绕小米 ROM 数据生态与跨平台应用开发，我维护着 10 个核心项目：ROM 追踪站点、数据仓库与自动化采集管道、Android 自动化工具、本地文件全文搜索工具、AI 小说校对应用、macOS 原生工具等；MIUIROMS、MRCI 两个早期项目收录于[其他项目](#其他项目)。
+围绕小米 ROM 数据生态与跨平台应用开发，我维护着 11 个核心项目：ROM 追踪站点、数据仓库与自动化采集管道、Android 自动化与离线会议工具、本地文件全文搜索工具、AI 小说校对应用、macOS 原生工具等；MIUIROMS、MRCI 两个早期项目收录于[其他项目](#其他项目)。
 
 ## 展示项目
 
@@ -27,6 +27,7 @@
 | 08 | **QuarantineRemover** | macOS 隔离属性移除工具，Liquid Glass 视觉效果 | Swift, SwiftUI, macOS | [GitHub](https://github.com/HegeKen/QuarantineRemover) |
 | 09 | **DocSniffer** | 基于 Tauri 2 + Rust + Tantivy 的本地文件全文搜索桌面应用 | Tauri 2, Rust, Tantivy, React 18, TypeScript | [GitHub](https://github.com/HegeKen/DocSniffer) |
 | 10 | **AutoRunner** | Android 自动化操作录制与回放应用，无障碍手势录制、组合运行与超级岛状态通知 | Kotlin Multiplatform, Compose Multiplatform, MIUIX, Android | [GitHub](https://github.com/HegeKen/AutoRunner) |
+| 11 | **ReMeet** | 完全离线的 Android 会议转写与翻译应用，本地 ASR + 本地翻译，14 种目标语言 | Kotlin Multiplatform, Compose Multiplatform, MIUIX, llama.cpp, Android | [GitHub](https://github.com/HegeKen/ReMeet) |
 
 ### 其他项目
 
@@ -39,19 +40,20 @@
 
 ## 项目数据
 
-以下为各项目在 GitHub 上的社区数据（截至 2026 年 10 月）：
+以下为各项目在 GitHub 上的社区数据（截至 2026 年 12 月）：
 
 | 项目 | Stars | Forks | Open Issues | Commits | 语言 |
 |------|-------|-------|-------------|---------|------|
-| [hub.miuier.com](https://github.com/HegeKen/hub.miuier.com) | ![](https://img.shields.io/github/stars/HegeKen/hub.miuier.com?style=social) | ![](https://img.shields.io/github/forks/HegeKen/hub.miuier.com?style=social) | ![](https://img.shields.io/github/issues/HegeKen/hub.miuier.com) | 76+ | Vue |
-| [miroms](https://github.com/HegeKen/miroms) | ![](https://img.shields.io/github/stars/HegeKen/miroms?style=social) | ![](https://img.shields.io/github/forks/HegeKen/miroms?style=social) | ![](https://img.shields.io/github/issues/HegeKen/miroms) | 153+ | Python |
-| [HyperOS.fans](https://github.com/HegeKen/HyperOS.fans) | ![](https://img.shields.io/github/stars/HegeKen/HyperOS.fans?style=social) | ![](https://img.shields.io/github/forks/HegeKen/HyperOS.fans?style=social) | ![](https://img.shields.io/github/issues/HegeKen/HyperOS.fans) | 387+ | Vue |
-| [HyperData](https://github.com/HegeKen/HyperData) | ![](https://img.shields.io/github/stars/HegeKen/HyperData?style=social) | ![](https://img.shields.io/github/forks/HegeKen/HyperData?style=social) | ![](https://img.shields.io/github/issues/HegeKen/HyperData) | 3323+ | Python |
-| [NuxtMR](https://github.com/HegeKen/NuxtMR) | ![](https://img.shields.io/github/stars/HegeKen/NuxtMR?style=social) | ![](https://img.shields.io/github/forks/HegeKen/NuxtMR?style=social) | ![](https://img.shields.io/github/issues/HegeKen/NuxtMR) | 1185+ | Vue |
-| [MRData](https://github.com/HegeKen/MRData) | ![](https://img.shields.io/github/stars/HegeKen/MRData?style=social) | ![](https://img.shields.io/github/forks/HegeKen/MRData?style=social) | ![](https://img.shields.io/github/issues/HegeKen/MRData) | 1780+ | Python |
-| [novel-proofreader](https://github.com/HegeKen/novel-proofreader) | ![](https://img.shields.io/github/stars/HegeKen/novel-proofreader?style=social) | ![](https://img.shields.io/github/forks/HegeKen/novel-proofreader?style=social) | ![](https://img.shields.io/github/issues/HegeKen/novel-proofreader) | 120+ | TypeScript |
+| [hub.miuier.com](https://github.com/HegeKen/hub.miuier.com) | ![](https://img.shields.io/github/stars/HegeKen/hub.miuier.com?style=social) | ![](https://img.shields.io/github/forks/HegeKen/hub.miuier.com?style=social) | ![](https://img.shields.io/github/issues/HegeKen/hub.miuier.com) | 87+ | Vue |
+| [miroms](https://github.com/HegeKen/miroms) | ![](https://img.shields.io/github/stars/HegeKen/miroms?style=social) | ![](https://img.shields.io/github/forks/HegeKen/miroms?style=social) | ![](https://img.shields.io/github/issues/HegeKen/miroms) | 224+ | Python |
+| [HyperOS.fans](https://github.com/HegeKen/HyperOS.fans) | ![](https://img.shields.io/github/stars/HegeKen/HyperOS.fans?style=social) | ![](https://img.shields.io/github/forks/HegeKen/HyperOS.fans?style=social) | ![](https://img.shields.io/github/issues/HegeKen/HyperOS.fans) | 393+ | Vue |
+| [HyperData](https://github.com/HegeKen/HyperData) | ![](https://img.shields.io/github/stars/HegeKen/HyperData?style=social) | ![](https://img.shields.io/github/forks/HegeKen/HyperData?style=social) | ![](https://img.shields.io/github/issues/HegeKen/HyperData) | 3420+ | Python |
+| [NuxtMR](https://github.com/HegeKen/NuxtMR) | ![](https://img.shields.io/github/stars/HegeKen/NuxtMR?style=social) | ![](https://img.shields.io/github/forks/HegeKen/NuxtMR?style=social) | ![](https://img.shields.io/github/issues/HegeKen/NuxtMR) | 1190+ | Vue |
+| [MRData](https://github.com/HegeKen/MRData) | ![](https://img.shields.io/github/stars/HegeKen/MRData?style=social) | ![](https://img.shields.io/github/forks/HegeKen/MRData?style=social) | ![](https://img.shields.io/github/issues/HegeKen/MRData) | 1791+ | Python |
+| [novel-proofreader](https://github.com/HegeKen/novel-proofreader) | ![](https://img.shields.io/github/stars/HegeKen/novel-proofreader?style=social) | ![](https://img.shields.io/github/forks/HegeKen/novel-proofreader?style=social) | ![](https://img.shields.io/github/issues/HegeKen/novel-proofreader) | 139+ | TypeScript |
 | [QuarantineRemover](https://github.com/HegeKen/QuarantineRemover) | ![](https://img.shields.io/github/stars/HegeKen/QuarantineRemover?style=social) | ![](https://img.shields.io/github/forks/HegeKen/QuarantineRemover?style=social) | ![](https://img.shields.io/github/issues/HegeKen/QuarantineRemover) | 9+ | Swift |
-| [DocSniffer](https://github.com/HegeKen/DocSniffer) | ![](https://img.shields.io/github/stars/HegeKen/DocSniffer?style=social) | ![](https://img.shields.io/github/forks/HegeKen/DocSniffer?style=social) | ![](https://img.shields.io/github/issues/HegeKen/DocSniffer) | 11+ | Rust |
-| [AutoRunner](https://github.com/HegeKen/AutoRunner) | ![](https://img.shields.io/github/stars/HegeKen/AutoRunner?style=social) | ![](https://img.shields.io/github/forks/HegeKen/AutoRunner?style=social) | ![](https://img.shields.io/github/issues/HegeKen/AutoRunner) | 10+ | Kotlin |
+| [DocSniffer](https://github.com/HegeKen/DocSniffer) | ![](https://img.shields.io/github/stars/HegeKen/DocSniffer?style=social) | ![](https://img.shields.io/github/forks/HegeKen/DocSniffer?style=social) | ![](https://img.shields.io/github/issues/HegeKen/DocSniffer) | 29+ | Rust |
+| [AutoRunner](https://github.com/HegeKen/AutoRunner) | ![](https://img.shields.io/github/stars/HegeKen/AutoRunner?style=social) | ![](https://img.shields.io/github/forks/HegeKen/AutoRunner?style=social) | ![](https://img.shields.io/github/issues/HegeKen/AutoRunner) | 17+ | Kotlin |
+| [ReMeet](https://github.com/HegeKen/ReMeet) | ![](https://img.shields.io/github/stars/HegeKen/ReMeet?style=social) | ![](https://img.shields.io/github/forks/HegeKen/ReMeet?style=social) | ![](https://img.shields.io/github/issues/HegeKen/ReMeet) | 14+ | Kotlin |
 | [MIUIROMS](https://github.com/HegeKen/MIUIROMS) | ![](https://img.shields.io/github/stars/HegeKen/MIUIROMS?style=social) | ![](https://img.shields.io/github/forks/HegeKen/MIUIROMS?style=social) | ![](https://img.shields.io/github/issues/HegeKen/MIUIROMS) | 207+ | HTML |
 | [MRCI](https://github.com/HegeKen/MRCI) | ![](https://img.shields.io/github/stars/HegeKen/MRCI?style=social) | ![](https://img.shields.io/github/forks/HegeKen/MRCI?style=social) | ![](https://img.shields.io/github/issues/HegeKen/MRCI) | 5+ | PHP |

@@ -929,6 +929,41 @@ img {
   box-shadow: 0 0 24px rgba(0, 212, 255, 0.15);
 }
 
+.card-placeholder-remeet {
+  background: linear-gradient(135deg, #0d1117 0%, #101c33 50%, #0d1117 100%);
+}
+
+.card-placeholder-remeet::before {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 44px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 212, 255, 0.18) 0 2px,
+      transparent 2px 8px
+    ) center / 60% 40% no-repeat;
+}
+
+.card-placeholder-remeet::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.15);
+}
+
 /* Featured grid - first card spans full width on larger screens */
 .featured-grid {
   display: grid;
@@ -978,6 +1013,50 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px 40px;
+}
+
+.tag-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.tag-filter-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tag-filter-value {
+  padding: 4px 14px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 20px;
+}
+
+.tag-filter-count {
+  color: var(--text-secondary);
+}
+
+.tag-filter-clear {
+  margin-left: auto;
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+
+.tag-filter-clear:hover {
+  color: var(--accent);
+}
+
+.tag-filter-empty {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 /* ============================================
@@ -1048,6 +1127,7 @@ img {
 }
 
 .detail-tag {
+  display: inline-block;
   padding: 5px 14px;
   background: var(--accent-dim);
   color: var(--accent);
@@ -1055,6 +1135,17 @@ img {
   font-family: var(--font-mono);
   border-radius: 20px;
   border: 1px solid rgba(0, 212, 255, 0.1);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.detail-tag:hover,
+.detail-tag:focus-visible {
+  background: rgba(0, 212, 255, 0.18);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .detail-github-link {

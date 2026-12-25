@@ -209,7 +209,28 @@ const projects = [
     tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'MIUIX', 'Kotlin', 'Android'],
     highlights: '无障碍手势录制回放与小米超级岛状态集成',
     github: 'https://github.com/HegeKen/AutoRunner',
+    image: 'images/AutoRunner.png',
     placeholder: 'card-placeholder-autorunner'
+  },
+  {
+    id: 'remeet',
+    num: '11',
+    name: 'ReMeet',
+    nameZh: '离线会议转写与翻译',
+    tagline: '一款完全离线的 Android 会议转写与翻译应用，本地 GGUF 模型完成语音识别与多语言翻译，数据不出设备。',
+    description: '面向隐私敏感会议场景的 Android 应用，基于 Kotlin Multiplatform + Compose Multiplatform，UI 全面采用 MIUIX Glass 组件。语音识别使用本地 Qwen3-ASR-1.7B（transcribe.cpp JNI），翻译使用本地 Hy-MT3-7B / 1.8B（llama.cpp JNI），支持 14 种目标语言。ModelLifecycleManager 在有限内存下执行「释放 ASR → 加载 MT → 批量翻译 → 释放 MT → 重载 ASR」的确定性模型切换，翻译窗口期持续缓冲 PCM，恢复后补转写不丢句；总内存 ≥ 12GB 的平板可双模型常驻。另支持会议录音导入、历史回放、SRT / VTT / TXT 导出与模型自管理。',
+    features: [
+      '本地 ASR：Qwen3-ASR-1.7B 经 transcribe.cpp JNI 运行，VAD 分块批处理，停顿处自然成句',
+      '本地翻译：Hy-MT3-7B / 1.8B 经 llama.cpp JNI 运行，支持 14 种目标语言',
+      '确定性模型切换：手机端「释放 ASR → 翻译 → 重载 ASR」，翻译期间 PCM 缓冲不丢句',
+      '自适应 Glass UI：手机玻璃底栏单列卡片，平板侧栏 + 40% 原文 / 60% 译文双栏',
+      '会议录音导入（SAF）与历史回放、SRT / VTT / TXT 导出、模型下载校验自管理'
+    ],
+    tech: ['Kotlin Multiplatform', 'Compose Multiplatform', 'MIUIX', 'llama.cpp', 'Android'],
+    highlights: '全程本地推理，录音与译文不出设备',
+    github: 'https://github.com/HegeKen/ReMeet',
+    image: 'images/remeet.jpg',
+    placeholder: 'card-placeholder-remeet'
   }
 ];
 
@@ -229,6 +250,11 @@ const I18N = {
     'home.featured': '精选项目',
     'home.allProjects': '全部项目',
     'projects.subtitle': '每一个项目都是一次实验。探索合理实验室的技术实践与成果。',
+    'projects.filteredBy': '标签筛选',
+    'projects.clearFilter': '清除筛选',
+    'projects.noMatch': '没有匹配的项目。',
+    'projects.tagCount': '个项目',
+    'detail.tagHint': '点击按此标签筛选项目',
     'detail.back': '返回项目列表',
     'detail.viewLarge': '查看大图',
     'detail.intro': '项目介绍',
@@ -270,6 +296,11 @@ const I18N = {
     'home.featured': 'Featured',
     'home.allProjects': 'All Projects',
     'projects.subtitle': 'Every project is an experiment. Exploring the engineering practice and outcomes behind HelilAb.',
+    'projects.filteredBy': 'Filtered by tag',
+    'projects.clearFilter': 'Clear filter',
+    'projects.noMatch': 'No matching projects.',
+    'projects.tagCount': 'projects',
+    'detail.tagHint': 'Filter projects by this tag',
     'detail.back': 'Back to Projects',
     'detail.viewLarge': 'View full image',
     'detail.intro': 'Overview',
@@ -420,6 +451,18 @@ const PROJECT_I18N = {
       'Xiaomi Super Island status notification (optional Root unlock) plus optional Root input injection'
     ],
     highlights: 'Accessibility-based gesture recording/playback with Xiaomi Super Island integration'
+  },
+  remeet: {
+    tagline: 'A fully offline Android meeting transcription and translation app — local GGUF models handle both ASR and translation, and your audio never leaves the device.',
+    description: 'An Android app for privacy-sensitive meetings, built on Kotlin Multiplatform + Compose Multiplatform with a UI made entirely of MIUIX Glass components. Speech recognition runs Qwen3-ASR-1.7B locally (transcribe.cpp JNI) and translation runs Hy-MT3-7B / 1.8B locally (llama.cpp JNI), covering 14 target languages. ModelLifecycleManager performs a deterministic swap under tight memory — release ASR, load MT, batch translate, release MT, reload ASR — while PCM keeps buffering so no sentence is lost; tablets with 12GB+ RAM keep both models resident. Also supports meeting audio import, history playback, SRT / VTT / TXT export and self-managed models.',
+    features: [
+      'Local ASR: Qwen3-ASR-1.7B via transcribe.cpp JNI, VAD chunked batching with natural sentence breaks',
+      'Local translation: Hy-MT3-7B / 1.8B via llama.cpp JNI, 14 target languages supported',
+      'Deterministic model swap on phones: release ASR → translate → reload ASR, with PCM buffered so no sentence is dropped',
+      'Adaptive Glass UI: glass bottom bar with single-column cards on phones; rail plus 40% source / 60% translation columns on tablets',
+      'Meeting audio import (SAF), history playback, SRT / VTT / TXT export and self-managed model downloads with checksum verification'
+    ],
+    highlights: 'Fully on-device inference — audio and transcripts never leave the device'
   }
 };
 
@@ -500,8 +543,9 @@ function navigate() {
   // Route
   if (path === '/' || path === '') {
     renderHome();
-  } else if (path === '/projects') {
-    renderProjects();
+  } else if (path === '/projects' || path.startsWith('/projects?')) {
+    const query = path.includes('?') ? path.slice(path.indexOf('?') + 1) : '';
+    renderProjects(new URLSearchParams(query).get('tag'));
   } else if (path === '/about') {
     renderAbout();
   } else if (path.startsWith('/project/')) {
@@ -592,16 +636,30 @@ function renderHome() {
   `;
 }
 
-function renderProjects() {
+function renderProjects(tag) {
+  // Only honour a tag that actually exists in the data set
+  const activeTag = tag && projects.some(p => p.tech.includes(tag)) ? tag : null;
+  const list = activeTag ? projects.filter(p => p.tech.includes(activeTag)) : projects;
+
   app.innerHTML = `
     <div class="page projects-page">
       <div class="page-header reveal">
         <h1 class="page-title">Projects</h1>
         <p class="page-subtitle">${t('projects.subtitle')}</p>
       </div>
-      <div class="projects-list-grid">
-        ${projects.map((p, i) => renderProjectCard(p, i)).join('')}
-      </div>
+      ${activeTag ? `
+        <div class="tag-filter reveal">
+          <span class="tag-filter-label">${t('projects.filteredBy')}</span>
+          <span class="tag-filter-value">${activeTag}</span>
+          <span class="tag-filter-count">${list.length} ${t('projects.tagCount')}</span>
+          <a href="#/projects" class="tag-filter-clear">${t('projects.clearFilter')}</a>
+        </div>
+      ` : ''}
+      ${list.length ? `
+        <div class="projects-list-grid">
+          ${list.map((p, i) => renderProjectCard(p, i)).join('')}
+        </div>
+      ` : `<p class="tag-filter-empty">${t('projects.noMatch')}</p>`}
       ${footerHtml(48)}
     </div>
   `;
@@ -625,7 +683,8 @@ function renderDetail(id) {
     novel: 'linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%)',
     quarantine: 'linear-gradient(135deg, #0d1117 0%, #0d1f2d 50%, #0d1117 100%)',
     docsniffer: 'linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #0d1117 100%)',
-    autorunner: 'linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%)'
+    autorunner: 'linear-gradient(135deg, #0d1117 0%, #1a1025 50%, #0d1117 100%)',
+    remeet: 'linear-gradient(135deg, #0d1117 0%, #101c33 50%, #0d1117 100%)'
   };
 
   app.innerHTML = `
@@ -668,7 +727,7 @@ function renderDetail(id) {
       <div class="reveal">
         <h3 class="detail-section-title">${t('detail.tech')}</h3>
         <div class="detail-meta" style="margin-top: 0;">
-          ${project.tech.map(tag => `<span class="detail-tag">${tag}</span>`).join('')}
+          ${project.tech.map(tag => `<a class="detail-tag" href="#/projects?tag=${encodeURIComponent(tag)}" title="${t('detail.tagHint')}">${tag}</a>`).join('')}
         </div>
         <div class="detail-text" style="margin-top: 16px;">
           <p><strong style="color: var(--accent);">${t('detail.breakthrough')}</strong>${pt(project, 'highlights')}</p>
